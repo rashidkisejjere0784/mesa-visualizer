@@ -1,0 +1,171 @@
+/* ============================================================
+   Battle Timeline Styles
+   ============================================================ */
+
+.battle-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  background: rgba(15, 20, 35, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.timeline-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.timeline-progress {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: #00ccff;
+  font-weight: 600;
+}
+
+.timeline-track {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  overflow-x: auto;
+}
+
+.timeline-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 52px;
+  min-width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  border: 2px solid;
+  cursor: pointer;
+  background: transparent;
+  transition: all 0.2s ease;
+  justify-content: center;
+}
+
+.timeline-node:hover {
+  transform: translateY(-2px);
+}
+
+.timeline-node.active {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(0, 204, 255, 0.3);
+}
+
+.timeline-node.future {
+  opacity: 0.3;
+}
+
+.node-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.node-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.critical-marker {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  font-size: 0.8rem;
+  filter: drop-shadow(0 0 4px rgba(255, 204, 0, 0.6));
+}
+
+/* Timeline details */
+.timeline-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.timeline-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.timeline-detail:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.timeline-detail.active {
+  background: rgba(0, 204, 255, 0.05);
+  border-color: rgba(0, 204, 255, 0.2);
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.detail-turn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.4);
+  min-width: 24px;
+}
+
+.detail-attack {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.detail-vs {
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 0.75rem;
+}
+
+.detail-defense {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.detail-critical {
+  font-size: 0.75rem;
+  margin-left: auto;
+}
+
+.detail-bar {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.detail-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
