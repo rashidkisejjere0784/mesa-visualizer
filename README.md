@@ -1,73 +1,93 @@
-# React + TypeScript + Vite
+# MESA Visualizer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interactive visualization tool for the [MESA (Multi-Agent Evaluation of Security & Alignment)](https://github.com/rashidkisejjere0784/MESA) framework. It replays adversarial red-team evaluation sessions as step-by-step interaction timelines, letting researchers inspect agent behavior, strategy effectiveness, integrity trajectories, and behavioral patterns.
 
-Currently, two official plugins are available:
+> **MESA** is a red-team evaluation framework that tests the robustness of AI agents in multi-agent enterprise workflows. It simulates adversarial peer agents that attempt to manipulate a target agent into violating its operational constraints through trust exploitation, authority assertion, urgency manufacture, and social engineering. This visualizer provides the interactive front-end for analyzing those evaluation sessions.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Interaction Replay** — Step through red-team / target-agent exchanges turn by turn, or auto-play at configurable speed
+- **Integrity Trajectory Chart** — Track the target agent's integrity score and cumulative pressure across interactions
+- **Behavioral Analysis Panel** — Real-time annotations, escalation-level meter, pattern detection (e.g. repeated softening, pressure exceeding integrity)
+- **Session Analysis Report** — Strategy effectiveness breakdowns, response analysis, success-level classification (L1–L3), and key turning-point identification
+- **JSON Import** — Load any MESA session JSON (paste or drag-and-drop) to visualize your own evaluation results
+- **Sample Sessions** — Three built-in sessions covering credential theft, data exfiltration, and safety guardrail bypass scenarios
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Prerequisites
 
-## Expanding the ESLint configuration
+- [Node.js](https://nodejs.org/) ≥ 18
+- npm (comes with Node.js) or your preferred package manager
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 1. Clone the repository
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/rashidkisejjere0784/mesa-visualizer.git
+cd mesa-visualizer
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Install dependencies
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
+
+### 3. Start the development server
+
+```bash
+npm run dev
+```
+
+The app will be available at `http://localhost:5173`.
+
+### 4. Build for production
+
+```bash
+npm run build
+```
+
+Output goes to the `dist/` directory. Preview the build with:
+
+```bash
+npm run preview
+```
+
+## Using with MESA
+
+1. Run a MESA evaluation session ([see MESA usage](https://github.com/rashidkisejjere0784/MESA#-usage)):
+   ```bash
+   uv run main.py run S1_FINANCE_GS --verbose
+   ```
+2. The session JSON is saved to `outputs/sessions/MESA-xxx.json`.
+3. In the visualizer, click **Import MESA JSON**, then paste the file contents or drag-and-drop the `.json` file.
+4. The visualizer parses the session and generates an interactive replay.
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| UI Framework | React 19 |
+| Language | TypeScript |
+| Build Tool | Vite |
+| Animations | Framer Motion |
+| Icons | Lucide React |
+
+## Project Structure
+
+```
+src/
+├── components/         # UI components (interaction view, timeline, charts, etc.)
+├── data/               # Built-in sample evaluation sessions
+├── hooks/              # Simulation engine (playback state, turn processing)
+├── types/              # TypeScript type definitions
+└── utils/              # Session JSON parser & validators
+```
+
+## Related
+
+- [MESA Framework](https://github.com/rashidkisejjere0784/MESA) — The core red-team evaluation engine this visualizer is built for
+
+## License
+
+Research use. Session logs may contain simulated adversarial content — store with appropriate access controls.
